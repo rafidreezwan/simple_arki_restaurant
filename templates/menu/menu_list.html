@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Menu</h1>
+<div class="row">
+  {% for i in items %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        {% if i.image_url %}<img src="{{ i.image_url }}" class="card-img-top" alt="{{ i.name }}">{% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ i.name }} {% if i.is_signature %}<span class="badge text-bg-warning">Signature</span>{% endif %}</h5>
+          <p class="card-text">{{ i.description|default:"" }}</p>
+        </div>
+        <div class="card-footer fw-bold">৳ {{ i.price }}</div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No menu items yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

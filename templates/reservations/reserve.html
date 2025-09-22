@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Reserve a Table / Event</h1>
+
+<form method="post" class="row g-3">
+  {% csrf_token %}
+
+  <div class="col-md-6">
+    <label class="form-label" for="id_name">Name</label>
+    {{ form.name }}
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="id_phone">Phone</label>
+    {{ form.phone }}
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="id_email">Email</label>
+    {{ form.email }}
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label" for="id_date">Date</label>
+    {{ form.date }}
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label" for="id_time">Time</label>
+    {{ form.time }}
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label" for="id_guests">Guests</label>
+    {{ form.guests }}
+  </div>
+
+  <div class="col-12">
+    <label class="form-label" for="id_notes">Notes</label>
+    {{ form.notes }}
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary">Submit</button>
+  </div>
+</form>
+{% endblock %}

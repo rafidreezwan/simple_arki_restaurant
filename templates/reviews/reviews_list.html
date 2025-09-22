@@ -1,0 +1,22 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h1>Customer Reviews</h1>
+  <a class="btn btn-outline-primary" href="/reviews/add/">Leave a Review</a>
+</div>
+<div class="list-group mt-3">
+  {% for r in reviews %}
+  <div class="list-group-item">
+    <div class="d-flex justify-content-between">
+      <strong>{{ r.name }}</strong>
+      <span>⭐ {{ r.rating }}/5</span>
+    </div>
+    <p class="mb-1">{{ r.comment }}</p>
+    <small>{{ r.created_at }}</small>
+  </div>
+  {% empty %}
+  <p>No reviews yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

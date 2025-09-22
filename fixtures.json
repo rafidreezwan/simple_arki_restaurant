@@ -1,0 +1,35 @@
+[
+  {
+    "model": "menu.menuitem",
+    "pk": 1,
+    "fields": {
+      "name": "Beef Bhuna",
+      "description": "Slow-cooked beef with rich spices.",
+      "price": "350.00",
+      "is_signature": true,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "menu.menuitem",
+    "pk": 2,
+    "fields": {
+      "name": "Chicken Curry",
+      "description": "Classic homestyle curry.",
+      "price": "280.00",
+      "is_signature": false,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "menu.menuitem",
+    "pk": 3,
+    "fields": {
+      "name": "Prawn Malai Curry",
+      "description": "Creamy coconut prawn curry.",
+      "price": "480.00",
+      "is_signature": true,
+      "image_url": ""
+    }
+  }
+]

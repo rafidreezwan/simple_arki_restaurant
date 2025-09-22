@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-5 mb-4 bg-body-tertiary rounded-3">
+  <div class="container-fluid py-5">
+    <h1 class="display-5 fw-bold">Welcome to Simple আর কি</h1>
+    <p class="col-md-8 fs-5">Dine-in favorites, now with easy reservations and WhatsApp orders.</p>
+    <a class="btn btn-primary btn-lg me-2" href="/menu/">See Full Menu</a>
+    <a class="btn btn-outline-primary btn-lg" href="/reservations/">Book a Table</a>
+  </div>
+</div>
+
+<h2 class="mb-3">Signature Dishes</h2>
+<div class="row">
+  {% for i in featured %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        {% if i.image_url %}<img src="{{ i.image_url }}" class="card-img-top" alt="{{ i.name }}">{% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ i.name }}</h5>
+          <p class="card-text">{{ i.description|truncatechars:120 }}</p>
+          <div class="fw-bold">৳ {{ i.price }}</div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No items yet. Add from admin.</p>
+  {% endfor %}
+</div>
+{% endblock %}
